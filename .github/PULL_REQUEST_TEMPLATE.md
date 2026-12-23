@@ -25,7 +25,7 @@ Closes #
 - [ ] Tests added or updated
 - [ ] Regression test added (for bug fixes)
 - [ ] `CHANGELOG.md` updated under `[Unreleased]`
-- [ ] Documentation updated (`README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/`)
+- [ ] Documentation updated (`README.md`, `CLAUDE.md`, `docs/`)
 - [ ] ADR added (for design changes)
 - [ ] Commits follow Conventional Commits
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini...) working on this repository. `AGENTS.md` is a symlink to this file.
 
 ## Project Overview
 
@@ -14,13 +14,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 make install        # create .venv and install dev dependencies
-make test           # run the full test suite
-make coverage       # run tests with coverage (fails under 100%)
-make lint           # ruff check + ruff format --check
-make format         # auto-format with ruff
-make typecheck      # mypy --strict
-make check          # lint + typecheck + coverage + output verification (run this before finishing ANY task)
-make bench          # run micro-benchmarks
+make check          # lint + typecheck + coverage (fails under 100%) + output verification (run this before finishing ANY task)
+make help           # list the other targets
 ```
 
 Run a single test:
@@ -33,15 +28,9 @@ Run a single category: `.venv/bin/pytest -m security` (markers: `unit`, `integra
 
 ## Architecture
 
-```
-python -m hello_world ──► __main__.py ──► runpy ──┐
-                                                  ├──► hello_world.py: print("Hello, World!") ──► stdout
-python src/hello_world/hello_world.py ────────────┘
-```
-
 - The **entire implementation** is the single statement in `src/hello_world/hello_world.py` (ADR-0009).
 - `__init__.py` only defines `__version__`. It MUST NOT import the core module (#95).
-- `__main__.py` executes the core module with `runpy.run_module()`. It does not import it: a module only runs on its first import.
+- `__main__.py` executes the core module with `runpy.run_module()`. It does not import it: a module only runs on its first import. The core file can also be run directly (`python src/hello_world/hello_world.py`).
 - **Do NOT create new modules in `src/`.** `tests/unit/test_package.py` enforces the exact list of source files (ADR-0004).
 - Architectural decisions are documented in `docs/adr/`. Read them before changing anything.
 
@@ -94,18 +83,16 @@ You can verify invariant 1 at any time with `python -m hello_world | od -c`.
 ## Workflow
 
 1. Read the relevant ADRs in `docs/adr/` before any change to `src/`.
-2. For any design change, write a new ADR first (use `/new-adr` or `docs/adr/0000-template.md`).
+2. For any design change, write a new ADR first (use `docs/adr/0000-template.md`, or `/new-adr` in Claude Code).
 3. Implement the change with tests.
 4. Update `CHANGELOG.md` under `[Unreleased]` (Keep a Changelog format).
 5. Run `make check`. All checks MUST pass before you report the task as done.
 6. Use Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
 
-## Claude Code Configuration
+## Agent Configuration
 
-- Slash commands live in `.claude/commands/` (`/verify-greeting`, `/review`, `/release`, `/add-regression-test`, `/new-adr`).
-- Subagents live in `.claude/agents/` (`greeting-integrity-reviewer`, `test-engineer`, `architecture-guardian`).
-- A PostToolUse hook formats Python files after every edit, and a Stop hook verifies the output before you finish.
-- Editing `src/hello_world/hello_world.py` requires explicit approval (see `.claude/settings.json`).
+- In Claude Code (`.claude/`), a PostToolUse hook formats Python files after every edit, and a Stop hook verifies the output before you finish.
+- Editing `src/hello_world/hello_world.py` requires explicit approval from the maintainer, whatever the agent (enforced for Claude Code by `.claude/settings.json`).
 
 ## When in Doubt
 

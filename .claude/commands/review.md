@@ -29,6 +29,6 @@ Check every item below and report findings grouped by severity (ðŸ”´ blocking, ð
 
 - [ ] `CHANGELOG.md` is updated under `[Unreleased]`.
 - [ ] An ADR was added for any design change.
-- [ ] `README.md`, `CLAUDE.md` and `AGENTS.md` are consistent with the change.
+- [ ] `README.md` and `CLAUDE.md` are consistent with the change.
 
 Finish by running `make check` and include the summary line in your report.
